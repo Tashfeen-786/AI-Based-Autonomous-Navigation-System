@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Local persistence and generated exports
+data/*.db
+data/*.db-shm
+data/*.db-wal
+outputs/*
+!outputs/.gitkeep
+
+# Browser/testing/build caches
+.pytest_cache/
+.playwright/
+playwright-report/
+test-results/
+coverage/
+.DS_Store
+Thumbs.db
