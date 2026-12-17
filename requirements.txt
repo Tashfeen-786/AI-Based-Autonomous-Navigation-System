@@ -1,1 +1,2 @@
-# Core application uses only Python's standard library; no pip install required.
+numpy
+opencv-python-headless

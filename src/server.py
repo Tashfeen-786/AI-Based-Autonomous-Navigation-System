@@ -207,7 +207,7 @@ def vision_available():
 def main():
     initialize_db()
     host = os.environ.get("NAV_HOST", "0.0.0.0")
-    port = int(os.environ.get("NAV_PORT", "8000"))
+    port = int(os.environ.get("PORT", os.environ.get("NAV_PORT", "8000")))
     server = ThreadingHTTPServer((host, port), Handler)
     print(f"AI-Based Autonomous Navigation System running at http://127.0.0.1:{port}")
     print("Local demo authentication enabled; OAuth and email delivery are not configured.")
