@@ -156,7 +156,7 @@ For a cell `n`, the priority is `f(n) = g(n) + h(n)`. Each of the four adjacent 
 
 ## Authentication and privacy notes
 
-Local account passwords are hashed with Python `hashlib.scrypt` and random per-user salt; session tokens are random and only their SHA-256 digests are stored. SQLite data is written to `data/navigation.db` and excluded from Git. This is a local demo, not a hardened public SaaS authentication service. Use synthetic credentials only. There is no email provider, verification, password reset, Google OAuth, CSRF-tolerant cross-origin setup, or production database migration process. Do not expose the demo server directly to the public internet.
+Local account passwords are hashed with Python `hashlib.scrypt` and random per-user salt; session tokens are random and only their SHA-256 digests are stored. SQLite data is written to `data/navigation.db` and excluded from Git. This is a portfolio demonstration, not a hardened public SaaS authentication service. The Render-hosted instance is publicly reachable, so use synthetic credentials only. There is no email provider, verification, password reset, Google OAuth, cross-origin API, or production database migration process. Do not submit sensitive personal information or use this demo for real operational workloads.
 
 Configure local port/database via `NAV_HOST`, `NAV_PORT` and optional `NAV_DB_PATH`. `.env.example` documents reserved provider variables; the application does not load `.env` or implement those external providers.
 
@@ -194,7 +194,11 @@ Suggested topics: `autonomous-navigation`, `path-planning`, `a-star`, `robotics-
 
 Suggested meaningful commit sequence: `chore: scaffold navigation studio`; `feat: implement tested A-star grid planner`; `feat: add collision-aware movement and route replanning`; `feat: build responsive simulation workspace`; `feat: add local guest and demo account flow`; `feat: add optional OpenCV region proposals`; `test: cover planner, controller and API cases`; `docs: add architecture, test report and portfolio assets`.
 
-No repository has been pushed or published. To publish, create an authorized GitHub repository and use its documented remote URL; never commit `.env`, SQLite databases, or real account data.
+**Published repository:** https://github.com/Tashfeen-786/AI-Based-Autonomous-Navigation-System
+
+**Live portfolio demo:** https://ai-based-autonomous-navigation-system-jt5v.onrender.com
+
+The Render demo runs on the Free plan for portfolio viewing. Its SQLite database is on the instance filesystem and is not backed by a persistent disk, so account/session data may be cleared by redeploys or restarts. Use synthetic credentials only; never commit `.env`, SQLite databases, or real account data.
 
 ### Resume bullet ideas (scope-accurate)
 
@@ -218,4 +222,6 @@ See [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) for startup, Python, Op
 
 ## License and authorship
 
-No third-party model assets are bundled. Add a license of your choice before publishing. **Developed by Mohammad Tashfeen.**
+This project is released under the custom **All Rights Reserved** notice in `LICENSE`. No permission to copy, modify, redistribute, publish, or commercially use the project is granted without prior written permission from the copyright holder, except where applicable law requires otherwise.
+
+**Developed by Mohammad Tashfeen.**

@@ -2,7 +2,9 @@
 
 ## Current status
 
-This build runs as a local portfolio/demo web application. `ThreadingHTTPServer` is bound to `0.0.0.0` by default (override with `NAV_HOST`) and defaults to port `8000` (`NAV_PORT`). Its same-origin static and JSON endpoints are convenient for local exploration, but it is not a production server. No domain, cloud service, database service, OAuth provider or email provider has been configured, purchased or deployed.
+The project runs locally as a portfolio/demo web application and is also deployed at https://ai-based-autonomous-navigation-system-jt5v.onrender.com as a one-instance Render Free web service in Oregon. The Render service follows the repository's `main` branch, builds with `pip install -r requirements.txt`, and starts with `python src/server.py`. The server binds to `0.0.0.0` by default and honors Render's `PORT` first, with `NAV_PORT` as the local fallback.
+
+The public Render instance is for portfolio demonstration only, not a production SaaS or safety-critical navigation service. It has no managed database or persistent disk configured; SQLite data under `data/navigation.db` is stored on the instance filesystem and may be lost on redeploy, restart or suspension. Use synthetic demo credentials only. No custom domain, Google OAuth provider, or email verification provider is configured.
 
 ## Local environment variables
 
