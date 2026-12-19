@@ -31,6 +31,21 @@ class ApiTests(unittest.TestCase):
         try:
             with self.opener.open(self.base+path) as res:return res.status,json.loads(res.read())
         except HTTPError as e:return e.code,json.loads(e.read())
+    def test_json_response_handles_client_disconnect(self):
+        class DisconnectedWriter:
+            def write(self, _payload):
+                raise BrokenPipeError("client disconnected")
+
+        handler = object.__new__(app.Handler)
+        handler.send_response = lambda *_args, **_kwargs: None
+        handler.send_header = lambda *_args, **_kwargs: None
+        handler.end_headers = lambda: None
+        handler.wfile = DisconnectedWriter()
+        handler.close_connection = False
+
+        handler.json_response(200, {"ok": True})
+        self.assertTrue(handler.close_connection)
+
     def test_health_and_unauthenticated_profile(self):
         self.assertEqual(self.get('/api/health')[0],200); self.assertEqual(self.get('/api/me')[0],401)
     def test_guest_identity_and_plan(self):
