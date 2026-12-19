@@ -68,15 +68,21 @@ class Handler(SimpleHTTPRequestHandler):
 
     def json_response(self, status, value, cookie=None, clear_cookie=False):
         payload = json.dumps(value, separators=(",", ":")).encode()
-        self.send_response(status)
-        self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.send_header("Content-Length", str(len(payload)))
-        if cookie:
-            self.send_header("Set-Cookie", f"nav_session={cookie}; Path=/; HttpOnly; SameSite=Lax; Max-Age=604800")
-        if clear_cookie:
-            self.send_header("Set-Cookie", "nav_session=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0")
-        self.end_headers()
-        self.wfile.write(payload)
+        try:
+            self.send_response(status)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(payload)))
+            if cookie:
+                self.send_header("Set-Cookie", f"nav_session={cookie}; Path=/; HttpOnly; SameSite=Lax; Max-Age=604800")
+            if clear_cookie:
+                self.send_header("Set-Cookie", "nav_session=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0")
+            self.end_headers()
+            self.wfile.write(payload)
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+            # A browser, health probe, or reverse proxy may close the socket
+            # before the response is written. This is a disconnected client,
+            # not an application failure; close this connection quietly.
+            self.close_connection = True
 
     def read_json(self):
         length = int(self.headers.get("Content-Length", "0"))
